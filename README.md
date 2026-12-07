@@ -17,9 +17,9 @@ This is a toolkit, not a wallet. It does not move funds, sign transactions, or i
 
 ## Use it
 
-Open `index.html` in a browser, or view the live version linked from the Mojo Labs site. No install, no account, no tracking.
+Open `index.html` in a browser, or use the live tool at https://mojolabsai.com/check-bitcoin. No install, no account, no tracking.
 
-It is also installable as a progressive web app (PWA): add it to your home screen from the browser and it works offline. Once GitHub Pages is enabled on the repository, it will be live at https://daniel18mobile-del.github.io/wallet-migration-ux-toolkit/ (Pages is not enabled yet, so that link is not live until then).
+It is also installable as a progressive web app (PWA): add it to your home screen from the browser and it works offline. The GitHub Pages address, https://daniel18mobile-del.github.io/wallet-migration-ux-toolkit/, forwards to https://mojolabsai.com/check-bitcoin once it is live (Pages is not enabled yet, so that address is not live until then).
 
 ## License
 
