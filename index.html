@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Wallet Migration UX Toolkit — Mojo Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F3EC; --surface:#FFFFFF; --surface2:#EFEAE0; --ink:#16211D; --muted:#5C6B64; --line:#DDD6C7;
+  --green:#0B6B57; --green-dark:#084C3E; --green-soft:#DDEEE8; --orange:#D95D1E; --orange-soft:#FDE8DC;
+  --amber:#92400E; --amber-bg:#FEF3C7; --red:#991B1B; --red-bg:#FEE2E2; --teal-bg:#E0F2F1;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0F1512; --surface:#1A221E; --surface2:#232E29; --ink:#EDE9DF; --muted:#9FB0A6; --line:#2E3A34;
+  --green:#2EC4A0; --green-dark:#2EC4A0; --green-soft:#14332B; --orange:#FF8A4D; --orange-soft:#3A2417;
+  --amber:#FCD34D; --amber-bg:#332A12; --red:#FCA5A5; --red-bg:#3A1A1A; --teal-bg:#14332B; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55;font-size:16px}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;line-height:1.08;margin:0}
+a{color:var(--green)}
+button,input,textarea{font:inherit}
+button,[role="button"]{min-height:44px}
+.mono{font-family:"IBM Plex Mono",monospace;word-break:break-all}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%, transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.brand{font-weight:800;letter-spacing:-.02em;font-size:15px}
+.brand span{color:var(--green)}
+.brand small{display:block;font-weight:600;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.lang{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;padding:8px 16px;border-radius:999px;font-weight:700;cursor:pointer;color:var(--muted);min-height:38px}
+.lang button[aria-pressed="true"]{background:var(--green);color:#fff}
+@media(prefers-color-scheme:dark){.lang button[aria-pressed="true"]{color:#0F1512}}
+.hero{padding:38px 0 8px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--green-soft);color:var(--green-dark);font-weight:700;font-size:13px;padding:7px 12px;border-radius:999px}
+.hero h1{font-size:clamp(36px,7vw,62px);letter-spacing:-.02em;margin:18px 0 14px;max-width:820px}
+.hero h1 em{font-style:normal;color:var(--green);text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:4px;text-underline-offset:6px}
+.lede{font-size:clamp(17px,2.4vw,20px);color:var(--muted);max-width:720px;margin:0}
+.safety{margin:22px 0 0;background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.safety strong{color:#fff}
+@media(prefers-color-scheme:dark){.safety{background:#EDE9DF;color:#16211D}.safety strong{color:#16211D}}
+.safety p{margin:0;font-size:15px}
+.shield{font-size:26px;line-height:1}
+.navchips{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 6px}
+.navchips a{background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;padding:11px 16px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+section{padding:34px 0 6px}
+.sec-head{max-width:720px;margin-bottom:18px}
+.sec-head .kicker{font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+.sec-head h2{font-size:clamp(28px,5vw,40px);margin:8px 0 8px}
+.sec-head p{color:var(--muted);margin:0;font-size:17px}
+.grid3{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:760px){.grid3{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card .num{width:38px;height:38px;border-radius:50%;background:var(--orange-soft);color:var(--orange);display:grid;place-items:center;font-weight:800;margin-bottom:12px}
+.card h3{font-size:21px;margin-bottom:8px}
+.card p{color:var(--muted);margin:0;font-size:15px}
+.flow{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:14px;overflow:hidden}
+.flow-row{display:grid;grid-template-columns:1fr;gap:10px;align-items:stretch}
+@media(min-width:760px){.flow-row{grid-template-columns:1fr auto 1fr auto 1fr}}
+.flow-box{border-radius:10px;padding:16px}
+.flow-box b{display:block;margin-bottom:4px}
+.flow-box p{margin:0;font-size:14px;color:var(--muted)}
+.flow-box.today{background:var(--orange-soft)} .flow-box.risk{background:var(--amber-bg)} .flow-box.future{background:var(--green-soft)}
+.arrow{display:grid;place-items:center;font-size:22px;color:var(--muted)}
+.table-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface2);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+tr:last-child td{border-bottom:0}
+.badge{display:inline-block;font-weight:800;font-size:12px;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.b-high{background:var(--red-bg);color:var(--red)} .b-med{background:var(--amber-bg);color:var(--amber)} .b-low{background:var(--green-soft);color:var(--green-dark)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+label{font-weight:700;display:block;margin-bottom:8px}
+textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:14px;background:var(--bg);color:var(--ink);resize:vertical;min-height:64px}
+textarea:focus{outline:3px solid var(--green-soft);border-color:var(--green)}
+.btn{border:0;border-radius:10px;padding:12px 20px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn-primary{background:var(--green);color:#fff}
+@media(prefers-color-scheme:dark){.btn-primary{color:#0F1512}}
+.btn-ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.btn-orange{background:var(--orange);color:#fff}
+.examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.examples button{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer;min-height:38px}
+.result{margin-top:16px;border-radius:12px;padding:18px;display:none}
+.result.show{display:block}
+.result h3{font-size:22px;margin:6px 0 8px}
+.result p{margin:0 0 8px}
+.note{font-size:13px;color:var(--muted)}
+.progress{height:10px;background:var(--surface2);border-radius:999px;overflow:hidden;margin:14px 0 4px}
+.progress i{display:block;height:100%;background:var(--green);width:0%;transition:width .3s}
+.steps{display:grid;gap:12px}
+.step{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;align-items:flex-start}
+.step-n{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:2px solid var(--green);color:var(--green);display:grid;place-items:center;font-weight:800}
+.step.done .step-n{background:var(--green);color:#fff}
+.step h3{font-size:18px;font-family:"Public Sans",sans-serif;margin:2px 0 4px}
+.step p{margin:0;color:var(--muted);font-size:14px}
+.step .btn{margin-top:10px;padding:8px 14px;font-size:14px;min-height:40px}
+.practice{background:var(--green-dark);color:#EAF6F1;border-radius:18px;padding:22px;margin-top:6px}
+@media(prefers-color-scheme:dark){.practice{background:#14332B}}
+.practice h2,.practice h3{color:#fff}
+.practice .muted{color:#BFE3D6}
+.wallet{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:16px;margin-top:14px}
+.balance{font-size:32px;font-weight:800;font-family:"IBM Plex Mono",monospace}
+.psteps{display:flex;gap:6px;margin:16px 0}
+.psteps i{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.25)}
+.psteps i.on{background:#FFB020}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:4px 18px;margin-top:10px}
+summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:44px}
+details p{color:var(--muted);margin:0 0 14px}
+footer{padding:36px 0 48px;color:var(--muted);font-size:14px}
+footer .card{font-size:14px}
+.hidden{display:none!important}
+.toast{background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px;margin-top:12px;font-weight:600;display:none}
+.toast.show{display:block}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+  <div class="brand"><span>◆</span> <span data-i18n="brand">Wallet Migration UX Toolkit</span><small data-i18n="byline">A Mojo Labs prototype · v1 · Open source</small></div>
+  <div class="lang" role="group" aria-label="Language / Idioma">
+    <button id="btn-en" aria-pressed="true" onclick="setLang('en')">EN</button>
+    <button id="btn-es" aria-pressed="false" onclick="setLang('es')">ES</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="eyebrow" data-i18n="eyebrow">🛡️ Not a wallet — a guide &amp; rehearsal space</span>
+    <h1 data-i18n-html="heroTitle">Move your Bitcoin <em>before</em> quantum computers can.</h1>
+    <p class="lede" data-i18n="lede">Learn why some of today's Bitcoin addresses will need to move, check whether an address is exposed, follow a calm step-by-step checklist, and practice the whole move on testnet — with fake coins and zero risk.</p>
+    <div class="safety"><div class="shield" aria-hidden="true">🔒</div><p><strong data-i18n="safetyTitle">This tool never touches keys or money.</strong> <span data-i18n="safetyBody">It never asks for a seed phrase, private key, or password. It cannot send Bitcoin. The address check runs in your browser, offline, from the address format alone — nothing you paste is sent anywhere.</span></p></div>
+    <nav class="navchips" aria-label="Sections">
+      <a href="#learn" data-i18n="nav1">1 · Learn</a>
+      <a href="#check" data-i18n="nav2">2 · Check an address</a>
+      <a href="#checklist" data-i18n="nav3">3 · Checklist</a>
+      <a href="#practice" data-i18n="nav4">4 · Practice on testnet</a>
+    </nav>
+  </div>
+
+  <!-- LEARN -->
+  <section id="learn">
+    <div class="sec-head"><div class="kicker" data-i18n="learnKicker">Start here · 3-minute read</div>
+      <h2 data-i18n="learnTitle">The problem, in plain language</h2>
+      <p data-i18n="learnSub">No jargon, no panic. Quantum computers aren't breaking Bitcoin today — but the time to learn the move is before you have to make it.</p></div>
+    <div class="grid3">
+      <article class="card"><div class="num">1</div><h3 data-i18n="c1t">Your public key can be exposed</h3><p data-i18n="c1b">Every Bitcoin address is linked to a public key. For many address types that key stays hidden — until you spend from the address. Once you spend, or if you use a Taproot address, the key (or a version of it) becomes visible to anyone watching the blockchain. Forever.</p></article>
+      <article class="card"><div class="num">2</div><h3 data-i18n="c2t">Why quantum changes things</h3><p data-i18n="c2b">A future, powerful quantum computer could work backwards from an exposed public key to the private key that controls the coins — using an algorithm called Shor's algorithm. That machine doesn't exist yet at the needed scale. The risk is “record now, break later”: exposed keys are already public.</p></article>
+      <article class="card"><div class="num">3</div><h3 data-i18n="c3t">What “quantum-ready” means</h3><p data-i18n="c3b">Developers are designing future address types that keep the public key hidden or use post-quantum signatures. Those standards aren't final today — which is exactly why this toolkit teaches and rehearses the migration now, instead of rushing it later.</p></article>
+    </div>
+
+    <div class="flow" aria-label="Migration flow">
+      <div class="flow-row">
+        <div class="flow-box today"><b data-i18n="f1t">Today</b><p data-i18n="f1b">Coins sit in today's addresses. Some public keys are already exposed.</p></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="flow-box risk"><b data-i18n="f2t">The risk window</b><p data-i18n="f2b">Quantum power grows. Exposed keys become the first targets.</p></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="flow-box future"><b data-i18n="f3t">Future-ready</b><p data-i18n="f3b">Coins moved — calmly, in advance — to addresses designed to resist quantum attacks.</p></div>
+      </div>
+    </div>
+
+    <div class="table-wrap"><table>
+      <thead><tr><th data-i18n="thType">Address type</th><th data-i18n="thStarts">Starts with</th><th data-i18n="thExp">Public-key exposure</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Legacy (P2PKH)</strong></td><td class="mono">1… / m… / n…</td><td><span class="badge b-med" data-i18n="expMed1">Hidden until you spend</span></td></tr>
+        <tr><td><strong>SegWit-compatible (P2SH)</strong></td><td class="mono">3… / 2…</td><td><span class="badge b-med" data-i18n="expMed2">Hidden until you spend</span></td></tr>
+        <tr><td><strong>Native SegWit (P2WPKH)</strong></td><td class="mono">bc1q… / tb1q…</td><td><span class="badge b-med" data-i18n="expMed3">Hidden until you spend</span></td></tr>
+        <tr><td><strong>Taproot (P2TR)</strong></td><td class="mono">bc1p… / tb1p…</td><td><span class="badge b-high" data-i18n="expHigh">Key visible in the address itself</span></td></tr>
+      </tbody></table></div>
+    <p class="note" style="margin-top:10px" data-i18n="tableNote">Simplified for learning. True exposure also depends on address reuse and spending history — see the checker below.</p>
+
+    <details><summary data-i18n="faq1q">Do I need to move my Bitcoin right now?</summary><p data-i18n="faq1a">No. There is no quantum computer today that can break Bitcoin's keys, and quantum-ready address standards are still being designed. What you can do now is learn, check your addresses, and practice — so a future move is routine, not rushed.</p></details>
+    <details><summary data-i18n="faq2q">Is an address I've never spent from safe?</summary><p data-i18n="faq2a">Safer, for most types: if you've only received to an address and never spent from it, and never reused it after spending, its public key is generally still hidden behind a hash. Taproot is the exception — a form of the key is visible in the address itself. Either way, don't reuse addresses.</p></details>
+    <details><summary data-i18n="faq3q">Will this tool ever ask for my seed phrase?</summary><p data-i18n="faq3a">Never. Any tool, website, or person that asks for your seed phrase or private key to “check” or “migrate” your coins should be treated as a scam. This toolkit is read-only by design.</p></details>
+  </section>
+
+  <!-- CHECK -->
+  <section id="check">
+    <div class="sec-head"><div class="kicker" data-i18n="checkKicker">Read-only · Runs offline in your browser</div>
+      <h2 data-i18n="checkTitle">Check an address for exposure</h2>
+      <p data-i18n="checkSub">Paste a public Bitcoin address — never a seed phrase or private key. You'll get a plain-language read on what its format reveals.</p></div>
+    <div class="panel">
+      <label for="addr" data-i18n="addrLabel">Bitcoin address</label>
+      <textarea id="addr" class="mono" rows="2" placeholder="bc1q… / bc1p… / 1… / 3…" autocomplete="off" spellcheck="false"></textarea>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn btn-primary" onclick="checkAddress()" data-i18n="checkBtn">Check exposure →</button>
+        <button class="btn btn-ghost" onclick="clearCheck()" data-i18n="clearBtn">Clear</button>
+      </div>
+      <div class="examples"><span class="note" data-i18n="tryLabel">Try an example:</span>
+        <button onclick="useExample('1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa')">Legacy · 1…</button>
+        <button onclick="useExample('bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4')">SegWit · bc1q…</button>
+        <button onclick="useExample('bc1p5d7rjq7g6rdk2yhzks9smlaqtedr4dekq08ge8ztwac72sfr9rusxg3297')">Taproot · bc1p…</button>
+      </div>
+      <div id="result" class="result" role="status" aria-live="polite"></div>
+      <p class="note" style="margin-top:14px" data-i18n="checkNote">How it works: this check reads only the address format (its prefix and structure) on your device. It does not look up the blockchain, does not contact a server, and cannot see balances, history, or whether an address was reused — so treat it as a first step, not a full audit.</p>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section id="checklist">
+    <div class="sec-head"><div class="kicker" data-i18n="listKicker">Step by step · At your pace</div>
+      <h2 data-i18n="listTitle">The migration checklist</h2>
+      <p data-i18n="listSub">Work through these in order when a quantum-ready migration path is available. Mark steps done as you go — progress lives in this tab only and disappears when you close it.</p></div>
+    <div class="progress" aria-hidden="true"><i id="progBar"></i></div>
+    <p class="note" id="progText" style="margin-bottom:14px"></p>
+    <div class="steps" id="steps"></div>
+    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-ghost" onclick="downloadChecklist()" data-i18n="dlBtn">⬇ Download checklist (.txt)</button>
+      <button class="btn btn-ghost" onclick="resetSteps()" data-i18n="resetBtn">Reset progress</button>
+    </div>
+  </section>
+
+  <!-- PRACTICE -->
+  <section id="practice">
+    <div class="sec-head"><div class="kicker" data-i18n="pracKicker">Safe rehearsal · Fake coins only</div>
+      <h2 data-i18n="pracTitle">Practice mode: testnet rehearsal</h2>
+      <p data-i18n="pracSub">Run the full migration flow with testnet coins that have no value. Make your mistakes here, where they cost nothing.</p></div>
+    <div class="practice">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+        <h3 data-i18n="pwTitle">Your practice wallet (simulated)</h3>
+        <span class="badge" style="background:#FFB020;color:#231600">TESTNET · <span data-i18n="fakeCoins">FAKE COINS</span></span>
+      </div>
+      <p class="muted" data-i18n="pwSub">This is a simulation inside this page — it does not connect to any real testnet faucet or wallet.</p>
+      <div class="wallet">
+        <div class="note" style="color:#BFE3D6" data-i18n="pwAddrLabel">Practice address (old-style, SegWit testnet)</div>
+        <div class="mono" id="pAddr" style="font-size:14px;margin:4px 0 10px">—</div>
+        <div class="note" style="color:#BFE3D6" data-i18n="pwBalLabel">Balance</div>
+        <div class="balance"><span id="pBal">0.00000000</span> tBTC</div>
+      </div>
+      <div class="psteps" aria-hidden="true"><i id="ps1"></i><i id="ps2"></i><i id="ps3"></i><i id="ps4"></i></div>
+      <div id="pBody"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px" id="pActions"></div>
+      <div class="toast" id="pToast" role="status"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="card">
+      <strong data-i18n="footTitle">About this prototype</strong>
+      <p style="color:var(--muted)" data-i18n="footBody">Wallet Migration UX Toolkit v1 — a Mojo Labs prototype. Bilingual (English / Español), mobile-first, and built to work on low-bandwidth connections. It is educational software, not financial advice, and not a wallet: it holds no keys, moves no money, and stores nothing you enter. Open source — built to be reviewed, translated, and improved in public.</p>
+      <p style="color:var(--muted);margin-bottom:0" data-i18n="footWarn">⚠️ Never enter a seed phrase, private key, or password into any website — including this one. This page will never ask for one.</p>
+    </div>
+  </footer>
+</main>
+
+<script>
+var LANG='en';
+var I={
+en:{brand:"Wallet Migration UX Toolkit",byline:"A Mojo Labs prototype · v1 · Open source",eyebrow:"🛡️ Not a wallet — a guide & rehearsal space",heroTitle:"Move your Bitcoin <em>before</em> quantum computers can.",lede:"Learn why some of today's Bitcoin addresses will need to move, check whether an address is exposed, follow a calm step-by-step checklist, and practice the whole move on testnet — with fake coins and zero risk.",safetyTitle:"This tool never touches keys or money.",safetyBody:"It never asks for a seed phrase, private key, or password. It cannot send Bitcoin. The address check runs in your browser, offline, from the address format alone — nothing you paste is sent anywhere.",nav1:"1 · Learn",nav2:"2 · Check an address",nav3:"3 · Checklist",nav4:"4 · Practice on testnet",learnKicker:"Start here · 3-minute read",learnTitle:"The problem, in plain language",learnSub:"No jargon, no panic. Quantum computers aren't breaking Bitcoin today — but the time to learn the move is before you have to make it.",c1t:"Your public key can be exposed",c1b:"Every Bitcoin address is linked to a public key. For many address types that key stays hidden — until you spend from the address. Once you spend, or if you use a Taproot address, the key (or a version of it) becomes visible to anyone watching the blockchain. Forever.",c2t:"Why quantum changes things",c2b:"A future, powerful quantum computer could work backwards from an exposed public key to the private key that controls the coins — using an algorithm called Shor's algorithm. That machine doesn't exist yet at the needed scale. The risk is “record now, break later”: exposed keys are already public.",c3t:"What “quantum-ready” means",c3b:"Developers are designing future address types that keep the public key hidden or use post-quantum signatures. Those standards aren't final today — which is exactly why this toolkit teaches and rehearses the migration now, instead of rushing it later.",f1t:"Today",f1b:"Coins sit in today's addresses. Some public keys are already exposed.",f2t:"The risk window",f2b:"Quantum power grows. Exposed keys become the first targets.",f3t:"Future-ready",f3b:"Coins moved — calmly, in advance — to addresses designed to resist quantum attacks.",thType:"Address type",thStarts:"Starts with",thExp:"Public-key exposure",expMed1:"Hidden until you spend",expMed2:"Hidden until you spend",expMed3:"Hidden until you spend",expHigh:"Key visible in the address itself",tableNote:"Simplified for learning. True exposure also depends on address reuse and spending history — see the checker below.",faq1q:"Do I need to move my Bitcoin right now?",faq1a:"No. There is no quantum computer today that can break Bitcoin's keys, and quantum-ready address standards are still being designed. What you can do now is learn, check your addresses, and practice — so a future move is routine, not rushed.",faq2q:"Is an address I've never spent from safe?",faq2a:"Safer, for most types: if you've only received to an address and never spent from it, and never reused it after spending, its public key is generally still hidden behind a hash. Taproot is the exception — a form of the key is visible in the address itself. Either way, don't reuse addresses.",faq3q:"Will this tool ever ask for my seed phrase?",faq3a:"Never. Any tool, website, or person that asks for your seed phrase or private key to “check” or “migrate” your coins should be treated as a scam. This toolkit is read-only by design.",checkKicker:"Read-only · Runs offline in your browser",checkTitle:"Check an address for exposure",checkSub:"Paste a public Bitcoin address — never a seed phrase or private key. You'll get a plain-language read on what its format reveals.",addrLabel:"Bitcoin address",checkBtn:"Check exposure →",clearBtn:"Clear",tryLabel:"Try an example:",checkNote:"How it works: this check reads only the address format (its prefix and structure) on your device. It does not look up the blockchain, does not contact a server, and cannot see balances, history, or whether an address was reused — so treat it as a first step, not a full audit.",listKicker:"Step by step · At your pace",listTitle:"The migration checklist",listSub:"Work through these in order when a quantum-ready migration path is available. Mark steps done as you go — progress lives in this tab only and disappears when you close it.",dlBtn:"⬇ Download checklist (.txt)",resetBtn:"Reset progress",pracKicker:"Safe rehearsal · Fake coins only",pracTitle:"Practice mode: testnet rehearsal",pracSub:"Run the full migration flow with testnet coins that have no value. Make your mistakes here, where they cost nothing.",pwTitle:"Your practice wallet (simulated)",fakeCoins:"FAKE COINS",pwSub:"This is a simulation inside this page — it does not connect to any real testnet faucet or wallet.",pwAddrLabel:"Practice address (old-style, SegWit testnet)",pwBalLabel:"Balance",footTitle:"About this prototype",footBody:"Wallet Migration UX Toolkit v1 — a Mojo Labs prototype. Bilingual (English / Español), mobile-first, and built to work on low-bandwidth connections. It is educational software, not financial advice, and not a wallet: it holds no keys, moves no money, and stores nothing you enter. Open source — built to be reviewed, translated, and improved in public.",footWarn:"⚠️ Never enter a seed phrase, private key, or password into any website — including this one. This page will never ask for one.",markDone:"Mark done",done:"Done ✓",undo:"Undo",prog:"{d} of {t} steps done",steps:[["Take stock — quietly","List every address that holds coins, on paper or in a note only you control. Never type a seed phrase or private key anywhere to do this."],["Check each address","Run every address through the checker above. Note which are Taproot (key already visible) and which you've spent from or reused."],["Back up the new wallet first","Before any future move, create the destination wallet, write its backup down offline, and test that you can restore it. No backup, no move."],["Practice on testnet","Complete the rehearsal below until the flow feels boring. Boring is good — it means you're ready."],["Move a small amount first","When a real quantum-ready path exists, send a small test amount first and confirm it arrives before moving anything else."],["Move the rest, one address at a time","Migrate address by address, confirming each arrival. Don't rush, don't batch everything into one anxious afternoon."],["Leave old addresses empty","Once moved, keep the old addresses empty and keep your records. Never receive new coins to an exposed old address."]],rInvalidT:"That doesn't look like a Bitcoin address",rInvalidB:"Check for extra spaces or missing characters. A valid address is 26–62 characters and starts with 1, 3, bc1, m, n, 2, tb1. Never paste a seed phrase or private key here.",rTapT:"Higher exposure — Taproot (P2TR)",rTapB:"This address carries a tweaked public key in the address itself, so the key material is already public. Coins here should be first in line when a quantum-ready migration path is available.",rSegT:"Lower exposure for now — SegWit",rSegB:"This address shows only a hash of the public key. The key stays hidden until you spend from this address. If you have spent from it, or reused it after spending, treat the key as exposed and plan to migrate it.",rLegT:"Lower exposure for now — Legacy / script",rLegB:"This address shows only a hash of the public key (or script). The key stays hidden until you spend from this address. If you have spent from it or reused it, treat the key as exposed and plan to migrate it.",rNext:"What to do next: add this address to your checklist (Step 1–2), don't reuse it, and practice the move in testnet mode below.",rDetected:"Detected format:",pStep:["Step 1 of 4 — Get fake testnet coins","Step 2 of 4 — Create a “future-ready” destination","Step 3 of 4 — Send the practice coins","Step 4 of 4 — Confirm the arrival"],pBody:["Your practice wallet is empty. In a real testnet setup you'd request coins from a public faucet — here, tap the button and the simulation credits you instantly. No real network, no real coins.","In a real migration you'd create a brand-new wallet using a future quantum-ready address type. Here, the simulation generates a sample destination address for you. Notice: you never typed a seed phrase anywhere.","Now rehearse the send itself: move all 0.05 tBTC from the old-style address to the new destination. Check the destination twice — in real life, this is the moment that matters most.","Done. The fake coins now sit at the new destination, and the old address is empty — exactly what a finished migration looks like. Run it again until it feels routine."],pBtn:["Get 0.05 tBTC (fake) →","Generate destination address →","Send 0.05 tBTC to new address →","Practice again ↺"],pNewAddr:"New destination (simulated quantum-ready style):",pSent:"Sent! Old balance: 0.00000000 tBTC · New address received: 0.05000000 tBTC ✓"},
+es:{brand:"Kit de Migración de Billeteras",byline:"Un prototipo de Mojo Labs · v1 · Código abierto",eyebrow:"🛡️ No es una billetera — es una guía y un espacio de práctica",heroTitle:"Mueve tu Bitcoin <em>antes</em> de que puedan las computadoras cuánticas.",lede:"Aprende por qué algunas direcciones de Bitcoin actuales tendrán que moverse, comprueba si una dirección está expuesta, sigue una lista de pasos tranquila y practica todo el proceso en testnet — con monedas falsas y cero riesgo.",safetyTitle:"Esta herramienta nunca toca claves ni dinero.",safetyBody:"Nunca pide una frase semilla, clave privada ni contraseña. No puede enviar Bitcoin. La comprobación de direcciones se ejecuta en tu navegador, sin conexión, solo a partir del formato de la dirección — nada de lo que pegues se envía a ningún sitio.",nav1:"1 · Aprende",nav2:"2 · Comprueba una dirección",nav3:"3 · Lista de pasos",nav4:"4 · Practica en testnet",learnKicker:"Empieza aquí · Lectura de 3 minutos",learnTitle:"El problema, en lenguaje sencillo",learnSub:"Sin tecnicismos, sin pánico. Las computadoras cuánticas no están rompiendo Bitcoin hoy — pero el momento de aprender el traslado es antes de tener que hacerlo.",c1t:"Tu clave pública puede quedar expuesta",c1b:"Cada dirección de Bitcoin está vinculada a una clave pública. En muchos tipos de dirección, esa clave permanece oculta — hasta que gastas desde la dirección. Una vez que gastas, o si usas una dirección Taproot, la clave (o una versión de ella) se vuelve visible para cualquiera que observe la cadena de bloques. Para siempre.",c2t:"Por qué lo cuántico cambia las cosas",c2b:"Una futura computadora cuántica potente podría retroceder desde una clave pública expuesta hasta la clave privada que controla las monedas, usando un algoritmo llamado algoritmo de Shor. Esa máquina aún no existe a la escala necesaria. El riesgo es «registrar ahora, romper después»: las claves expuestas ya son públicas.",c3t:"Qué significa «preparado para lo cuántico»",c3b:"Los desarrolladores están diseñando tipos de dirección futuros que mantienen oculta la clave pública o usan firmas post-cuánticas. Esos estándares aún no son definitivos — y por eso este kit enseña y ensaya la migración ahora, en lugar de apresurarla después.",f1t:"Hoy",f1b:"Las monedas están en las direcciones actuales. Algunas claves públicas ya están expuestas.",f2t:"La ventana de riesgo",f2b:"La potencia cuántica crece. Las claves expuestas serán los primeros objetivos.",f3t:"Preparado para el futuro",f3b:"Monedas trasladadas — con calma y por adelantado — a direcciones diseñadas para resistir ataques cuánticos.",thType:"Tipo de dirección",thStarts:"Empieza con",thExp:"Exposición de la clave pública",expMed1:"Oculta hasta que gastas",expMed2:"Oculta hasta que gastas",expMed3:"Oculta hasta que gastas",expHigh:"Clave visible en la propia dirección",tableNote:"Simplificado para aprender. La exposición real también depende de la reutilización y del historial de gastos — consulta el comprobador abajo.",faq1q:"¿Necesito mover mi Bitcoin ahora mismo?",faq1a:"No. Hoy no existe ninguna computadora cuántica capaz de romper las claves de Bitcoin, y los estándares de direcciones preparadas para lo cuántico aún se están diseñando. Lo que sí puedes hacer ahora es aprender, comprobar tus direcciones y practicar — para que un traslado futuro sea rutinario, no apresurado.",faq2q:"¿Está segura una dirección desde la que nunca he gastado?",faq2a:"Más segura, en la mayoría de los tipos: si solo has recibido en una dirección y nunca has gastado desde ella, ni la has reutilizado tras gastar, su clave pública suele seguir oculta tras un hash. Taproot es la excepción: una forma de la clave es visible en la propia dirección. En cualquier caso, no reutilices direcciones.",faq3q:"¿Esta herramienta me pedirá alguna vez mi frase semilla?",faq3a:"Nunca. Cualquier herramienta, sitio web o persona que te pida tu frase semilla o clave privada para «comprobar» o «migrar» tus monedas debe tratarse como una estafa. Este kit es de solo lectura por diseño.",checkKicker:"Solo lectura · Se ejecuta sin conexión en tu navegador",checkTitle:"Comprueba la exposición de una dirección",checkSub:"Pega una dirección pública de Bitcoin — nunca una frase semilla ni una clave privada. Recibirás una explicación sencilla de lo que revela su formato.",addrLabel:"Dirección de Bitcoin",checkBtn:"Comprobar exposición →",clearBtn:"Borrar",tryLabel:"Prueba un ejemplo:",checkNote:"Cómo funciona: esta comprobación lee solo el formato de la dirección (su prefijo y estructura) en tu dispositivo. No consulta la cadena de bloques, no contacta ningún servidor y no puede ver saldos, historial ni si una dirección fue reutilizada — así que tómalo como un primer paso, no como una auditoría completa.",listKicker:"Paso a paso · A tu ritmo",listTitle:"La lista de migración",listSub:"Sigue estos pasos en orden cuando exista una vía de migración preparada para lo cuántico. Marca los pasos a medida que avanzas — el progreso vive solo en esta pestaña y desaparece al cerrarla.",dlBtn:"⬇ Descargar la lista (.txt)",resetBtn:"Reiniciar progreso",pracKicker:"Ensayo seguro · Solo monedas falsas",pracTitle:"Modo de práctica: ensayo en testnet",pracSub:"Ejecuta todo el flujo de migración con monedas de testnet sin ningún valor. Comete tus errores aquí, donde no cuestan nada.",pwTitle:"Tu billetera de práctica (simulada)",fakeCoins:"MONEDAS FALSAS",pwSub:"Esto es una simulación dentro de esta página — no se conecta a ningún grifo (faucet) ni billetera real de testnet.",pwAddrLabel:"Dirección de práctica (estilo antiguo, SegWit testnet)",pwBalLabel:"Saldo",footTitle:"Acerca de este prototipo",footBody:"Kit de Migración de Billeteras UX v1 — un prototipo de Mojo Labs. Bilingüe (inglés / español), pensado primero para el móvil y para funcionar con conexiones de poco ancho de banda. Es software educativo, no asesoramiento financiero, y no es una billetera: no guarda claves, no mueve dinero y no almacena nada de lo que introduzcas. Código abierto — creado para ser revisado, traducido y mejorado en público.",footWarn:"⚠️ Nunca introduzcas una frase semilla, clave privada ni contraseña en ningún sitio web — incluido este. Esta página nunca te pedirá una.",markDone:"Marcar hecho",done:"Hecho ✓",undo:"Deshacer",prog:"{d} de {t} pasos completados",steps:[["Haz inventario — en privado","Anota cada dirección que tenga monedas, en papel o en una nota que solo tú controles. Nunca escribas una frase semilla ni una clave privada en ningún sitio para hacer esto."],["Comprueba cada dirección","Pasa cada dirección por el comprobador de arriba. Anota cuáles son Taproot (clave ya visible) y desde cuáles has gastado o has reutilizado."],["Haz primero la copia de la nueva billetera","Antes de cualquier traslado futuro, crea la billetera de destino, anota su copia de seguridad sin conexión y comprueba que puedes restaurarla. Sin copia, no hay traslado."],["Practica en testnet","Completa el ensayo de abajo hasta que el flujo te resulte aburrido. Aburrido es bueno: significa que estás listo."],["Mueve primero una cantidad pequeña","Cuando exista una vía real preparada para lo cuántico, envía primero una cantidad pequeña de prueba y confirma que llega antes de mover nada más."],["Mueve el resto, una dirección cada vez","Migra dirección por dirección, confirmando cada llegada. Sin prisas, sin hacerlo todo en una tarde de ansiedad."],["Deja vacías las direcciones antiguas","Una vez trasladado, mantén vacías las direcciones antiguas y guarda tus registros. Nunca recibas monedas nuevas en una dirección antigua expuesta."]],rInvalidT:"Eso no parece una dirección de Bitcoin",rInvalidB:"Comprueba si hay espacios de más o caracteres que faltan. Una dirección válida tiene entre 26 y 62 caracteres y empieza por 1, 3, bc1, m, n, 2 o tb1. Nunca pegues aquí una frase semilla ni una clave privada.",rTapT:"Exposición mayor — Taproot (P2TR)",rTapB:"Esta dirección lleva una clave pública ajustada en la propia dirección, así que el material de la clave ya es público. Las monedas aquí deberían ser las primeras en la fila cuando exista una vía de migración preparada para lo cuántico.",rSegT:"Exposición menor por ahora — SegWit",rSegB:"Esta dirección muestra solo un hash de la clave pública. La clave permanece oculta hasta que gastes desde esta dirección. Si has gastado desde ella, o la has reutilizado tras gastar, trata la clave como expuesta y planifica su migración.",rLegT:"Exposición menor por ahora — Legacy / script",rLegB:"Esta dirección muestra solo un hash de la clave pública (o del script). La clave permanece oculta hasta que gastes desde esta dirección. Si has gastado desde ella o la has reutilizado, trata la clave como expuesta y planifica su migración.",rNext:"Qué hacer ahora: añade esta dirección a tu lista (pasos 1–2), no la reutilices y practica el traslado en el modo testnet de abajo.",rDetected:"Formato detectado:",pStep:["Paso 1 de 4 — Consigue monedas falsas de testnet","Paso 2 de 4 — Crea un destino «preparado para el futuro»","Paso 3 de 4 — Envía las monedas de práctica","Paso 4 de 4 — Confirma la llegada"],pBody:["Tu billetera de práctica está vacía. En una configuración real de testnet pedirías monedas a un grifo (faucet) público — aquí, pulsa el botón y la simulación te las acredita al instante. Sin red real, sin monedas reales.","En una migración real crearías una billetera completamente nueva con un tipo de dirección futuro preparado para lo cuántico. Aquí, la simulación genera una dirección de destino de ejemplo. Fíjate: en ningún momento escribiste una frase semilla.","Ahora ensaya el envío en sí: mueve los 0,05 tBTC desde la dirección antigua a la nueva. Comprueba el destino dos veces — en la vida real, este es el momento que más importa.","Listo. Las monedas falsas ya están en el nuevo destino y la dirección antigua está vacía — exactamente el aspecto de una migración terminada. Repítelo hasta que te resulte rutinario."],pBtn:["Conseguir 0,05 tBTC (falsos) →","Generar dirección de destino →","Enviar 0,05 tBTC a la nueva dirección →","Practicar de nuevo ↺"],pNewAddr:"Nuevo destino (estilo simulado preparado para lo cuántico):",pSent:"¡Enviado! Saldo antiguo: 0,00000000 tBTC · La nueva dirección recibió: 0,05000000 tBTC ✓"}
+};
+function t(k){return I[LANG][k]}
+function setLang(l){LANG=l;document.documentElement.lang=l;document.getElementById('btn-en').setAttribute('aria-pressed',l==='en');document.getElementById('btn-es').setAttribute('aria-pressed',l==='es');
+ document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(I[l][k])el.textContent=I[l][k]});
+ document.querySelectorAll('[data-i18n-html]').forEach(function(el){var k=el.getAttribute('data-i18n-html');if(I[l][k])el.innerHTML=I[l][k]});
+ renderSteps(); renderPractice(); if(lastResult) showResult(lastResult);
+}
+/* Checklist */
+var doneState=[false,false,false,false,false,false,false];
+function renderSteps(){var w=document.getElementById('steps');w.innerHTML='';var d=0;
+ I[LANG].steps.forEach(function(s,i){if(doneState[i])d++;var div=document.createElement('div');div.className='step'+(doneState[i]?' done':'');
+  div.innerHTML='<div class="step-n">'+(doneState[i]?'✓':(i+1))+'</div><div style="flex:1"><h3></h3><p></p><button class="btn '+(doneState[i]?'btn-ghost':'btn-primary')+'"></button></div>';
+  div.querySelector('h3').textContent=s[0];div.querySelector('p').textContent=s[1];var b=div.querySelector('button');b.textContent=doneState[i]?t('undo'):t('markDone');b.onclick=function(){doneState[i]=!doneState[i];renderSteps()};w.appendChild(div)});
+ document.getElementById('progBar').style.width=(d/I[LANG].steps.length*100)+'%';
+ document.getElementById('progText').textContent=t('prog').replace('{d}',d).replace('{t}',I[LANG].steps.length);
+}
+function resetSteps(){doneState=doneState.map(function(){return false});renderSteps()}
+function downloadChecklist(){var txt='Wallet Migration UX Toolkit — Checklist / Lista de migración\n\n';I.en.steps.forEach(function(s,i){txt+=(i+1)+'. '+s[0]+'\n   '+s[1]+'\n\n'});txt+='---\n';I.es.steps.forEach(function(s,i){txt+=(i+1)+'. '+s[0]+'\n   '+s[1]+'\n\n'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='wallet-migration-checklist.txt';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+/* Address check */
+var lastResult=null;
+function classify(a){
+ if(/^bc1p[ac-hj-np-z02-9]{20,}$/i.test(a)||/^tb1p[ac-hj-np-z02-9]{20,}$/i.test(a))return{kind:'tap',fmt:'Taproot · P2TR'};
+ if(/^bc1q[ac-hj-np-z02-9]{20,}$/i.test(a)||/^tb1q[ac-hj-np-z02-9]{20,}$/i.test(a))return{kind:'seg',fmt:'Native SegWit · P2WPKH'};
+ if(/^[13][a-km-zA-HJ-NP-Z1-9]{25,34}$/.test(a)||/^[mn2][a-km-zA-HJ-NP-Z1-9]{25,34}$/.test(a))return{kind:'leg',fmt:a[0]==='3'||a[0]==='2'?'P2SH':'Legacy · P2PKH'};
+ return null;
+}
+function checkAddress(){var a=document.getElementById('addr').value.trim();var c=a?classify(a):null;
+ if(!c){lastResult={kind:'invalid'};}else{lastResult={kind:c.kind,fmt:c.fmt};} showResult(lastResult);}
+function showResult(r){var box=document.getElementById('result');box.className='result show';
+ if(r.kind==='invalid'){box.style.background='var(--red-bg)';box.innerHTML='<span class="badge b-high">✕</span><h3>'+t('rInvalidT')+'</h3><p>'+t('rInvalidB')+'</p>';return}
+ var map={tap:['b-high',t('rTapT'),t('rTapB')],seg:['b-low',t('rSegT'),t('rSegB')],leg:['b-low',t('rLegT'),t('rLegB')]};var m=map[r.kind];
+ box.style.background=r.kind==='tap'?'var(--red-bg)':'var(--green-soft)';
+ box.innerHTML='<span class="badge '+m[0]+'">'+t('rDetected')+' '+r.fmt+'</span><h3>'+m[1]+'</h3><p>'+m[2]+'</p><p><strong>'+t('rNext')+'</strong></p>';
+}
+function useExample(a){document.getElementById('addr').value=a;checkAddress();document.getElementById('check').scrollIntoView({behavior:'smooth'})}
+function clearCheck(){document.getElementById('addr').value='';lastResult=null;var b=document.getElementById('result');b.className='result';b.innerHTML=''}
+/* Practice */
+var pStep=0,pDest='';
+function fakeAddr(prefix,n){var chars='qpzry9x8gf2tvdw0s3jn54khce6mua7l';var s=prefix;for(var i=0;i<n;i++)s+=chars[Math.floor(Math.random()*chars.length)];return s}
+function renderPractice(){
+ document.getElementById('pAddr').textContent=window._pOld||(window._pOld=fakeAddr('tb1q',38));
+ document.getElementById('pBal').textContent=pStep===0?'0.00000000':(pStep>=3?'0.00000000':'0.05000000');
+ for(var i=1;i<=4;i++)document.getElementById('ps'+i).className=pStep>=i?'on':'';
+ var body=document.getElementById('pBody');var act=document.getElementById('pActions');var toast=document.getElementById('pToast');toast.className='toast';
+ var idx=Math.min(pStep,3);
+ var html='<h3 style="font-family:Public Sans,sans-serif;font-size:18px;margin:10px 0 6px">'+t('pStep')[idx]+'</h3><p class="muted" style="margin:0">'+t('pBody')[idx]+'</p>';
+ if(pStep>=2&&pDest)html+='<div class="wallet"><div class="note" style="color:#BFE3D6">'+t('pNewAddr')+'</div><div class="mono" style="font-size:14px">'+pDest+'</div></div>';
+ if(pStep>=3){html+='<div class="wallet" style="border-color:#FFB020"><strong>'+t('pSent')+'</strong></div>';toast.textContent='✓ '+t('pSent');toast.className='toast show';}
+ body.innerHTML=html;
+ act.innerHTML='';var b=document.createElement('button');b.className='btn btn-orange';b.textContent=t('pBtn')[idx];
+ b.onclick=function(){if(pStep===1&&!pDest)pDest=fakeAddr('tb1p',58);if(pStep>=3){pStep=0;pDest='';}else{pStep++}renderPractice()};
+ act.appendChild(b);
+}
+renderSteps();renderPractice();
+</script>
+</body>
+</html>
